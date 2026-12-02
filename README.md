@@ -45,7 +45,7 @@ This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under C
 | Russian ↔ Kabardian — ours | translation | from [ru-kbd-bidirectional](https://huggingface.co/kubataba/ru-kbd-bidirectional), used with its author's permission | proprietary |
 | [SMaLL-100](https://huggingface.co/alirezamsh/small100) — A. Mohammadshahi et al. | 32 languages, any pair | converted to ONNX | MIT |
 
-## Understanding the book
+## Speaker attribution and markup
 
 | Model | What it does | Our work | Licence |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Release tags the current app downloads:
 | Silero | `v5.4`, `v5.5`, `v5.3` |
 | Recognition | `parakeet-v1`, `te-v3` |
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
-| Dialogue | `qa-v2` |
+| Speaker attribution | `qa-v2` |
 | Text recognition | `ocr-v1` |
 | Language packs | `lang-v13`, `lang-v8`, `lang-v7`, `lang-v6`, `lang-v4`, `lang-v2`, `lang-v1` — each pack at its latest tag |
 
