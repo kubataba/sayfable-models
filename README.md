@@ -1,112 +1,100 @@
-# sayfable-models
+# SayFable models
 
-Models and data for the **SayFable** iOS app, downloaded on demand at runtime. Everything runs **on the device** —
-ONNX Runtime, Core ML (CPU and Neural Engine) or plain table lookups. No text, audio or page image leaves the phone.
-The app checks the SHA-256 of every download against its built-in catalog before installing it.
+The models and dictionaries the **SayFable** app downloads when a feature first needs them.
 
-Each model is offered alongside an Apple system path (system voices, Speech, Translation, Vision, NaturalLanguage),
-which stays available as a fallback. Apple's frameworks are part of iOS and are not distributed here.
+- **Everything runs on your phone.** No text, audio or page photo is sent anywhere.
+- **Every download is checked** against a checksum built into the app before it is installed.
+- **Apple's own engines stay available.** System voices, recognition and translation remain a fallback. They are part of iOS and are not distributed here.
 
-## Releases used by the current app
+## Reading aloud
 
-### Speech synthesis
-
-| Release | Asset | What it is | Licence |
+| Model | What it does | Our work | Licence |
 |---|---|---|---|
-| **`kokoro-model-v3`** | `kokoro-model-v3.zip` (77 MB) | **Kokoro-82M v1.0** in Core ML as one shared decoder (the authors' own) plus the authors' unchanged English text half | Apache-2.0 (hexgrad); conversion laishere/kokoro-coreml, Apache-2.0 |
-| **`kokoro-family-baltic-v1`** | `kokoro-family-baltic-v1.zip` (27 MB) | Kokoro text half fine-tuned by SayFable for **Latvian, Lithuanian, Estonian and Finnish**; runs with the shared decoder of `kokoro-model-v3` | ours (proprietary) over Apache-2.0 base; training data in its `ATTRIBUTION.md` |
-| **`kokoro-voices-v6`** | `kokoro-voices-v6.zip` (14 MB) | 118 Kokoro voices: 81 English (authors' voices, mixtures of them, LibriTTS-R and Hi-Fi TTS timbres) and 37 own speakers | authors' voices Apache-2.0; own voices proprietary; sources CC BY 4.0 / CC0 1.0 / public domain — see its `ATTRIBUTION.md` |
-| **`kokoro-lang-en-v2`** | `kokoro-lang-en-v2.zip` (10 MB) | English pronunciation: misaki US and GB lexicons, CMUdict, g2p_en weights, name pronunciations | misaki Apache-2.0 (hexgrad); CMUdict BSD-2-Clause (Carnegie Mellon University); g2p_en Apache-2.0 (Kyubyong Park, Jongseok Kim); `en-names.dict` ours |
-| **`kokoro-lang-baltic-v1`** | `kokoro-lang-baltic-v1.zip` (4 MB) | Lithuanian and Estonian pronunciation dictionaries | LIEPA annotations CC BY 4.0, g2p-lt-lexicon CC BY 4.0, OpenSubtitles frequencies CC BY-SA 4.0, Kaikki CC BY-SA 3.0 |
-| **`my-voice-v2`** | `my-voice-v2.zip` (51 MB) | **My Voice**: our voice encoder turns under a minute of the user's own recording into a Kokoro voice (English, Latvian, Lithuanian, Estonian, Finnish); the recording is deleted once the voice is built | encoder ours (proprietary); recording phrases public domain (Harvard sentences) and CC0 1.0 (Common Voice). Cloning a voice requires the consent of its owner |
-| **`v5.4`** | `silero_v5_full.zip` (88 MB) | **Silero V5 CIS Base**: five ONNX blocks and the Ukrainian and Belarusian stress models; 31 speakers, each reading any of the model's 20 CIS languages through a language shift of its own speaker rows | MIT (Silero Team) |
-| **`v5.5`** | `silero_baltic.zip` (82 MB) | **Silero Baltic family**: 24 own speakers reading Latvian, Lithuanian, Estonian and Finnish, and one vocoder for all Silero voices (the authors', unchanged) | family weights ours (proprietary) over MIT base; training data in its `ATTRIBUTION.md` |
-| **`v5.3`** | `silero_ru_stress.zip` (30 MB) | Russian stress and ё: port of **silero-stress 1.5** (accentor, exceptions, BERT homograph solver, phrase rules); required by the Russian Silero voices | MIT (Silero Team) |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) — hexgrad | English: 28 authors' voices and 53 of ours | rebuilt for iOS; own English voices | Apache-2.0 |
+| Kokoro Baltic family — ours | Latvian, Lithuanian, Estonian, Finnish; English for its own speakers | fine-tuned from Kokoro-82M on Baltic, Finnish and English speech | proprietary |
+| [Silero V5 CIS Base](https://github.com/snakers4/silero-models) — Silero Team | 31 voices, 20 CIS languages | rebuilt for iOS; added speaker rows let every voice read every language | MIT |
+| Silero Baltic family — ours | 24 Latvian, Lithuanian, Estonian and Finnish voices | fine-tuned from Silero V5 CIS Base | proprietary |
+| [silero-stress 1.5](https://github.com/snakers4/silero-stress) — Silero Team | Russian stress and ё | rebuilt for iOS | MIT |
+| My Voice encoder — ours | a voice built from your own short recording | trained on English and Baltic speech in Kokoro's voice space | proprietary |
 
-Training data of our fine-tuned voices (none of it is distributed with the models): Mozilla Common Voice (CC0 1.0),
-LibriVox (public domain), LIEPA speech-synthesis recordings by Vilnius University in the meldynamics/liepa-tts edition
-(CC BY 4.0), Speech Corpus of Estonian News Sentences, University of Tartu (CC BY), LibriTTS-R and Hi-Fi Multi-Speaker
-English TTS (CC BY 4.0). Voice names in the app are our own and do not identify the speakers; the licensors do not
-endorse these models.
+**How Kokoro runs on iPhone.** The model is split into seven Core ML stages following [kokoro-coreml-ane](https://github.com/Jon-Schneider/kokoro-coreml-ane), a fork of [laishere/kokoro-coreml](https://github.com/laishere/kokoro-coreml) (Apache-2.0), and runs on the processor and the Neural Engine. The chain between the stages is written in Swift. Kokoro's phonemizer [misaki](https://github.com/hexgrad/misaki) (US and British English) is rewritten in Swift, with Apple NaturalLanguage in place of spaCy and our own English rules in place of espeak.
 
-### Speech recognition
+**Phonemization is our own.** The app contains no espeak. Text becomes sounds in our own Swift code: the misaki port with CMUdict and g2p_en for English, our own phonemizers for Latvian, Lithuanian, Estonian and Finnish, and our own text preparation (numbers, stress, ё) for Silero's languages.
 
-| Release | Asset | What it is | Licence |
+**Our English voices.** Kokoro's authors ship a set of voices; we added 53 English voices of real readers: 43 from [LibriTTS-R](https://www.openslr.org/141/) and 10 from [Hi-Fi TTS](https://www.openslr.org/109/). Each voice is a weighted mix of trained Kokoro voices, with the weights fitted to its reader's real recordings, then checked for intelligibility and tempo. The Baltic family and the My Voice encoder were trained on the same English corpora, so our own speakers and your own voice can read English too.
+
+**How Silero runs on iPhone.** The TorchScript model is rebuilt as five ONNX blocks, each checked against the original. The final audio step (iSTFT), the text normaliser and the tokenizer are written in Swift. The Ukrainian and Belarusian stress models and silero-stress are ported to Swift, with silero-stress's BERT in ONNX. In the original model a speaker reads only the languages they were recorded in. We added rows to the speaker tables: the speaker's Russian row plus the language's average shift from Russian, so each of the 31 speakers reads any of the 20 languages without the accent of their own language. The original rows and voices are unchanged.
+
+**Pronunciation data:** [misaki](https://github.com/hexgrad/misaki) lexicons (Apache-2.0), [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) (BSD-2-Clause), [g2p_en](https://github.com/Kyubyong/g2p) (Apache-2.0), LIEPA stress annotations and g2p-lt-lexicon (CC BY 4.0), OpenSubtitles frequencies and Wiktionary forms (CC BY-SA).
+**My Voice:** the recording is deleted as soon as the voice is built. Cloning a voice requires the consent of the person whose voice it is.
+
+## Listening
+
+| Model | What it does | Our work | Licence |
 |---|---|---|---|
-| **`parakeet-v1`** | `parakeet-v3.zip` (444 MB) | **Parakeet TDT 0.6b v3** by NVIDIA, Core ML conversion by FluidInference, unmodified; 25 languages with punctuation and word timings | model CC BY 4.0 (NVIDIA); conversion Apache-2.0 (FluidInference) |
-| **`te-v3`** | `silero_te_punct.zip` (64 MB) | **Silero TE v2** punctuation and capitalisation (en, de, es, ru), ONNX — used only on the Apple recognition path, mainly for Russian | MIT (Silero Team) |
+| [Parakeet TDT 0.6b v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) — NVIDIA | speech recognition, 25 languages | used as published | CC BY 4.0 |
+| [Silero TE v2](https://github.com/snakers4/silero-models) — Silero Team | punctuation for Apple's dictation | converted to ONNX | MIT |
 
-This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under CC BY 4.0.
+This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under CC BY 4.0, in the [Core ML conversion by FluidInference](https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml) (Apache-2.0).
 
-### Translation
+## Translation
 
-| Release | Asset | What it is | Licence |
+| Model | What it does | Our work | Licence |
 |---|---|---|---|
-| **`ru-en-translate-v2`** | `ru-en-translate-v2.zip` (155 MB) | English ↔ Russian: two MarianMT models fine-tuned by SIA Copper Line on literary prose; en→ru int8 ONNX, ru→en Core ML for the Neural Engine | ours (proprietary). Bases: Helsinki-NLP opus-mt-en-ru (Apache-2.0), opus-mt-ru-en (CC BY 4.0); sources in its `ATTRIBUTION.md` |
-| **`kbd-translate-v2`** | `kbd-translate-v2.zip` (79 MB) | Russian ↔ Kabardian: one bidirectional MarianMT model, int8 ONNX | ours (proprietary), with the model author's permission (`PERMISSION.md`); source model kubataba/ru-kbd-bidirectional v2, CC BY-NC 4.0 |
-| **`translate-v1`** | `translate_small100.zip` (289 MB) | **SMaLL-100**: one model for 32 languages, any pair; vocabulary trimmed, int8 ONNX, weights not retrained | MIT (Alireza Mohammadshahi et al.; teacher facebook/m2m100_418M, MIT) |
+| English ↔ Russian — ours | literary translation | fine-tuned from [opus-mt-en-ru](https://huggingface.co/Helsinki-NLP/opus-mt-en-ru) (Apache-2.0) and [opus-mt-ru-en](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en) (CC BY 4.0) | proprietary |
+| Russian ↔ Kabardian — ours | translation | from [ru-kbd-bidirectional](https://huggingface.co/kubataba/ru-kbd-bidirectional), used with its author's permission | proprietary |
+| [SMaLL-100](https://huggingface.co/alirezamsh/small100) — A. Mohammadshahi et al. | 32 languages, any pair | converted to ONNX | MIT |
 
-### Text analysis
+## Understanding the book
 
-| Release | Asset | What it is | Licence |
+| Model | What it does | Our work | Licence |
 |---|---|---|---|
-| **`qa-v2`** | `quote_attribution.zip` (390 MB) | **Quotation attribution** — which character speaks each line: ModernBookNLP (ModernBERT-large encoder in Core ML + pair scorer), weights not retrained | MIT (Gaspard Michel, Hugo Attali, Elena V. Epure); ModernBERT-large Apache-2.0 (Answer.AI) |
-| **`lang-v1`, `lang-v2`, `lang-v4`, `lang-v6`, `lang-v7`, `lang-v8`, `lang-v13`** | 44 × `lang-<id>.zip` | **Language packs**: morphology (word form → lemma + part of speech), proper-name gazetteer, glosses for the immersive reader, sentiment valence. One pack per language; each pack sits at the tag of its latest version (below) | per source — see [ATTRIBUTION.md](ATTRIBUTION.md) |
+| [ModernBookNLP](https://huggingface.co/gasmichel/ModernBookNLP) — G. Michel, H. Attali, E. V. Epure, built on [ModernBERT-large](https://huggingface.co/answerdotai/ModernBERT-large) (Answer.AI) | who speaks each line of dialogue | rebuilt for iOS (Neural Engine) | MIT; ModernBERT Apache-2.0 |
+| Language packs, 44 languages | word forms, names, glosses, mood of words | built from open dictionaries | see [ATTRIBUTION.md](ATTRIBUTION.md) |
 
-Where each language pack is:
+## Books from page photos
 
-| Tag | Packs |
+| Model | What it does | Our work | Licence |
+|---|---|---|---|
+| [PP-OCRv6 medium](https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_onnx) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads Latin-script lines Apple Vision cannot | trimmed to Latin characters | Apache-2.0 |
+| [PP-OCRv5 Cyrillic](https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads Cyrillic lines Apple Vision cannot | used as published | Apache-2.0 |
+
+## Voices and the data behind them
+
+Our voices were trained on [Mozilla Common Voice](https://commonvoice.mozilla.org) (CC0 1.0), [LibriVox](https://librivox.org) (public domain), the [LIEPA recordings](https://huggingface.co/datasets/meldynamics/liepa-tts) of Vilnius University (CC BY 4.0), the [Estonian news speech corpus](https://doi.org/10.15155/9-00-0000-0000-0000-001ABL) of the University of Tartu (CC BY), [LibriTTS-R](https://www.openslr.org/141/) and [Hi-Fi TTS](https://www.openslr.org/109/) (CC BY 4.0). No recording is distributed. Voice names are our own and do not identify the speakers. The licensors do not endorse these models.
+
+## Licences in short
+
+- **Third-party models** keep their original licence. Each download carries it and an `ATTRIBUTION.md` saying what was changed.
+- **Our own models** are © SIA Copper Line. Their terms are in `LICENCE.txt` and their data sources in `ATTRIBUTION.md` inside each download.
+- **Libraries in the app:** [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT), [FluidAudio](https://github.com/FluidInference/FluidAudio) (Apache-2.0), [SwiftSoup](https://github.com/scinfu/SwiftSoup) (MIT), [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) (MIT), [FeedKit](https://github.com/nmdias/FeedKit) (MIT).
+
+## For developers
+
+Release tags the current app downloads:
+
+| Feature | Tags |
 |---|---|
-| `lang-v13` | en, de, es, fr, it, pt, ru, tr |
-| `lang-v8` | sl |
-| `lang-v7` | lt |
-| `lang-v6` | be |
-| `lang-v4` | et |
-| `lang-v2` | az, ba, bg, ca, chv, cs, da, el, fi, hr, hu, hy, ka, kk, ky, lv, mdf, myv, nl, no, pl, ro, sk, sv, tt, uk, uz |
-| `lang-v1` | kbd, kjh, sah, tg, udm |
+| Kokoro | `kokoro-model-v3`, `kokoro-family-baltic-v1`, `kokoro-voices-v6`, `kokoro-lang-en-v2`, `kokoro-lang-baltic-v1` |
+| My Voice | `my-voice-v2` |
+| Silero | `v5.4`, `v5.5`, `v5.3` |
+| Recognition | `parakeet-v1`, `te-v3` |
+| Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
+| Dialogue | `qa-v2` |
+| Page photos | `ocr-v1` |
+| Language packs | `lang-v13`, `lang-v8`, `lang-v7`, `lang-v6`, `lang-v4`, `lang-v2`, `lang-v1` — each pack at its latest tag |
 
-### Page recognition (book from page photos)
+<details>
+<summary>Earlier releases, kept for older app builds</summary>
 
-| Release | Asset | What it is | Licence |
-|---|---|---|---|
-| **`ocr-v1`** | `ocr_latin.zip` (27 MB) | **PP-OCRv6 medium** text-line recognizer, trimmed to non-CJK characters, float16 storage — Latin-script languages Apple Vision lacks (Latvian, Lithuanian, Estonian…) | Apache-2.0 (PaddlePaddle Authors) |
-| **`ocr-v1`** | `ocr_cyrillic.zip` (7 MB) | **cyrillic PP-OCRv5 mobile** text-line recognizer, unmodified — Cyrillic-script languages Vision lacks (Belarusian, Kazakh, Tatar, Kabardian, Bulgarian, Serbian…) | Apache-2.0 (PaddlePaddle Authors) |
-
-Apple Vision finds the text lines on the page; these models only read the lines.
-
-## Earlier releases
-
-All other tags are assets of earlier app builds. The current app does not download them; they stay online for builds
-that still use them and for reference:
-
-- Kokoro: `kokoro-model-v1`, `kokoro-model-v2`, `kokoro-family-slavic-v1` (Russian, Ukrainian and Belarusian are read by
-  Silero since build 16), `kokoro-voices-en-v1`, `kokoro-voices-en-v2`, `kokoro-voices-v3`, `kokoro-voices-v4`,
-  `kokoro-voices-v5`, `kokoro-lang-en-v1`
-- Silero: `v1.1`, `v5.0`, `v5.1`, `v5.2`; stress `v2.1`; punctuation `v2.0` (superseded by `te-v3`)
-- Piper and own Piper-based voices: `v3.0`, `v4.0`, `piper-en-v1`, `piper-et-v1`, `piper-lt-v1`, `sayfable-tts-v1`,
-  `sayfable-tts-v2`, `sayfable-tts-v3`, `baltic-sayfable-v1`, `voice-bank-v5`
+- Kokoro: `kokoro-model-v1`, `kokoro-model-v2`, `kokoro-family-slavic-v1`, `kokoro-voices-en-v1`, `kokoro-voices-en-v2`, `kokoro-voices-v3`, `kokoro-voices-v4`, `kokoro-voices-v5`, `kokoro-lang-en-v1`
+- Silero: `v1.1`, `v2.0`, `v2.1`, `v5.0`, `v5.1`, `v5.2`
+- Piper and Piper-based voices: `v3.0`, `v4.0`, `piper-en-v1`, `piper-et-v1`, `piper-lt-v1`, `sayfable-tts-v1`, `sayfable-tts-v2`, `sayfable-tts-v3`, `baltic-sayfable-v1`, `voice-bank-v5`
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`, `my-voice-v1`
 - Translation: `ru-en-translate-v1`, `kbd-translate-v1`, `translate-madlad-v1`
-- Quotation attribution: `qa-v1`
-- Language packs superseded by a later tag of the same pack: `lang-v3`, `lang-v5`, `lang-v9`, `lang-v10`, `lang-v11`
+- Dialogue: `qa-v1`
+- Language packs replaced by a later tag: `lang-v3`, `lang-v5`, `lang-v9`, `lang-v10`, `lang-v11`
 
 Each release keeps the licence and attribution it was published with.
 
-## Software libraries in the app
-
-ONNX Runtime (MIT, Microsoft), FluidAudio (Apache-2.0, FluidInference), SwiftSoup (MIT), ZIPFoundation (MIT),
-FeedKit (MIT).
-
-## Licence summary
-
-- **Third-party models used unchanged or only converted** — Kokoro-82M (Apache-2.0), Silero V5 CIS Base, silero-stress
-  and Silero TE (MIT), Parakeet TDT 0.6b v3 (CC BY 4.0), SMaLL-100 (MIT), ModernBookNLP (MIT) with ModernBERT
-  (Apache-2.0), PP-OCRv6 / PP-OCRv5 (Apache-2.0). Each archive carries the original licence text and an
-  `ATTRIBUTION.md` describing what was changed.
-- **Our own models** — Kokoro Baltic family, own Kokoro and Silero voices, Silero Baltic family, My Voice encoder,
-  ru↔en and ru↔kbd translators: proprietary, © SIA Copper Line; terms in each archive's `LICENCE.txt`, data sources in
-  its `ATTRIBUTION.md`.
-- **Language-pack tables** — derived from Kaikki/Wiktextract (CC BY-SA), Russian Wiktionary (CC BY-SA), GiellaLT
-  (LGPL-3.0), Apertium (GPL-3.0), GrammarDB (CC BY-SA 4.0), Sloleks 3.0 and sloWNet 3.1 (CC BY-SA 4.0), Warriner et al.
-  (2013) valence norms, and printed dictionaries (1890, 1942, 2006); per-source details in
-  [ATTRIBUTION.md](ATTRIBUTION.md). The tables are distributed as separate data files, not linked code.
+</details>
