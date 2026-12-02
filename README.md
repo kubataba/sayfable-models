@@ -52,7 +52,7 @@ This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under C
 | [ModernBookNLP](https://huggingface.co/gasmichel/ModernBookNLP) — G. Michel, H. Attali, E. V. Epure, built on [ModernBERT-large](https://huggingface.co/answerdotai/ModernBERT-large) (Answer.AI) | who speaks each line of dialogue | rebuilt for iOS (Neural Engine) | MIT; ModernBERT Apache-2.0 |
 | Language packs, 44 languages | word forms, names, glosses, mood of words | built from open dictionaries | see [ATTRIBUTION.md](ATTRIBUTION.md) |
 
-## Books from page photos
+## Text recognition from images
 
 | Model | What it does | Our work | Licence |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Release tags the current app downloads:
 | Recognition | `parakeet-v1`, `te-v3` |
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
 | Dialogue | `qa-v2` |
-| Page photos | `ocr-v1` |
+| Text recognition | `ocr-v1` |
 | Language packs | `lang-v13`, `lang-v8`, `lang-v7`, `lang-v6`, `lang-v4`, `lang-v2`, `lang-v1` — each pack at its latest tag |
 
 <details>
