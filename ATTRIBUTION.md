@@ -1,7 +1,7 @@
 # Language pack attribution
 
-Releases `lang-v1` … `lang-v14`. The app downloads 43 packs from `lang-v14` and English from `lang-v13`.
-44 packs in all.
+Releases `lang-v1` … `lang-v15`. The app downloads Lithuanian and Latvian from `lang-v15`, 41 packs from
+`lang-v14` and English from `lang-v13`. 44 packs in all.
 
 Each `lang-<id>.zip` asset carries the analysis tables (morphology/lemma, proper-name
 gazetteer, gloss, sentiment valence) SayFable downloads on demand for one language.
@@ -26,6 +26,8 @@ that contributed to that pack.
 | «Русско-удмуртский словарь» / Удмуртский НИИ истории, языка, литературы и фольклора; под ред. А. С. Бутолина. — Ижевск: Удгиз, 1942 | book edition (1942); machine-readable text layer and ru→udm inversion created by the SayFable project from the printed edition | udm gloss/sentiment enrichment |
 | Warriner, A.B., Kuperman, V. & Brysbaert, M. (2013) affective norms | research norms (free for research use) | valence scoring behind every `*-sent.txt` |
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (H. Dave; OpenSubtitles 2018, Russian top 50 000) | CC BY-SA 4.0 | `ru-rank.txt`: how common each Russian dictionary word is (`lang-v14`) |
+| [ispell-lt](https://github.com/ispell-lt/ispell-lt) Hunspell dictionary `lt_LT` (Albertas Agejevas and contributors), via LibreOffice dictionaries | BSD-3-Clause | `lt-affix.txt`, `lt-stems.txt`: read-time analysis of Lithuanian word forms (`lang-v15`) |
+| Latvian Hunspell dictionary `lv_LV` (Jānis Eisaks, dict.dv.lv), via LibreOffice dictionaries | **LGPL-2.1** | `lv-affix.txt`, `lv-stems.txt`: read-time analysis of Latvian word forms (`lang-v15`) |
 
 ## Version 14
 
@@ -36,6 +38,14 @@ its licence; the v14 extension (the
 dictionary-checked entries and their translations) is SayFable's own work, released under a proprietary
 licence like the project's models.
 
+## Version 15
+
+`lang-v15` adds read-time analysis to Lithuanian and Latvian. A word missing from the form table is analysed by
+the affix rules of the Hunspell dictionary (`<lang>-affix.txt`) over its roots (`<lang>-stems.txt`, each root with
+its lemma, part of speech and flags). The forms are not expanded into a table. Lithuanian present and past roots
+are linked to their infinitives through the current form table and the principal parts of Kaikki / Wiktextract
+(CC BY-SA).
+
 ## Notes
 
 - Packs containing GiellaLT (LGPL-3.0) material: `lang-myv.zip`, `lang-mdf.zip`, `lang-udm.zip`.
@@ -45,6 +55,9 @@ licence like the project's models.
   enrichment portions of `lang-tt.zip` / `lang-tg.zip` / `lang-kk.zip` / `lang-ky.zip` / `lang-ba.zip` /
   `lang-uz.zip`, and the glosses of `lang-be.zip`. Same distribution model: standalone
   data assets, source lexicons available upstream.
+- `lang-lv.zip` contains Hunspell `lv_LV` (LGPL-2.1) material: `lv-affix.txt`, `lv-stems.txt`. Same
+  distribution model: standalone data assets; the source dictionary is available from LibreOffice dictionaries
+  and dict.dv.lv.
 - All CC BY-SA derived tables inherit CC BY-SA for the data files themselves.
 - Book-edition sources are cited by their printed editions: the machine-readable text layers
   were created by the SayFable project directly from those editions (OCR + structural
