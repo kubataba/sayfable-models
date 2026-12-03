@@ -82,7 +82,7 @@ Release tags the current app downloads:
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
 | Speaker attribution | `qa-v2` |
 | Text recognition | `ocr-v1` |
-| Language packs | `lang-v15` (Lithuanian, Latvian), `lang-v14` (41 packs), `lang-v13` (English) |
+| Language packs | `lang-v15` (Lithuanian, Latvian, Croatian), `lang-v14` (40 packs), `lang-v13` (English) |
 
 <details>
 <summary>Earlier releases, kept for older app builds</summary>
