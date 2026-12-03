@@ -1,7 +1,7 @@
 # Language pack attribution
 
-Releases `lang-v1` … `lang-v16`. The app downloads Lithuanian, Latvian and Croatian from `lang-v16`, 40 packs
-from `lang-v14` and English from `lang-v13`. 44 packs in all.
+Releases `lang-v1` … `lang-v17`. Since `lang-v17` all 44 packs share one version and are released together:
+the app downloads every pack from `lang-v17`.
 
 Each `lang-<id>.zip` asset carries the analysis tables (morphology/lemma, proper-name
 gazetteer, gloss, sentiment valence) SayFable downloads on demand for one language.
@@ -51,6 +51,14 @@ are linked to their infinitives through the current form table and the principal
 `lang-v16` rebuilds Lithuanian, Latvian and Croatian from the same sources. Wiktionary stress marks are removed
 from the Lithuanian and Croatian form tables (forms and lemmas), the Lithuanian roots are relinked over the
 cleaned table, and nine Latvian pronoun forms are assigned to the pronoun rather than to a rare homograph.
+
+## Version 17
+
+`lang-v17` releases the whole set under one tag; from now on every release carries all 44 packs. The Yakut,
+Moksha, Udmurt, Erzya and Chuvash gloss tables are extended by checking against print dictionaries, as in
+`lang-v14`; this extension is SayFable's own work under the same proprietary licence. The other packs carry the
+same tables as before (Lithuanian, Latvian and Croatian as in `lang-v16`, English as in `lang-v13`, the rest as in
+`lang-v14`). No new open source is added.
 
 ## Notes
 
