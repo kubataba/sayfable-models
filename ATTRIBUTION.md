@@ -1,6 +1,6 @@
 # Language pack attribution
 
-Releases `lang-v1` … `lang-v15`. The app downloads Lithuanian, Latvian and Croatian from `lang-v15`, 40 packs
+Releases `lang-v1` … `lang-v16`. The app downloads Lithuanian, Latvian and Croatian from `lang-v16`, 40 packs
 from `lang-v14` and English from `lang-v13`. 44 packs in all.
 
 Each `lang-<id>.zip` asset carries the analysis tables (morphology/lemma, proper-name
@@ -44,8 +44,13 @@ licence like the project's models.
 the affix rules of the Hunspell dictionary (`<lang>-affix.txt`) over its roots (`<lang>-stems.txt`, each root with
 its lemma, part of speech and flags). The forms are not expanded into a table. Lithuanian present and past roots
 are linked to their infinitives through the current form table and the principal parts of Kaikki / Wiktextract
-(CC BY-SA). The same release rebuilds Lithuanian and Croatian from the same sources without the Wiktionary stress
-marks in their form tables, and assigns nine Latvian pronoun forms to the pronoun rather than to a rare homograph.
+(CC BY-SA).
+
+## Version 16
+
+`lang-v16` rebuilds Lithuanian, Latvian and Croatian from the same sources. Wiktionary stress marks are removed
+from the Lithuanian and Croatian form tables (forms and lemmas), the Lithuanian roots are relinked over the
+cleaned table, and nine Latvian pronoun forms are assigned to the pronoun rather than to a rare homograph.
 
 ## Notes
 
