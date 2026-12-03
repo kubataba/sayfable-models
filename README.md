@@ -82,7 +82,7 @@ Release tags the current app downloads:
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
 | Speaker attribution | `qa-v2` |
 | Text recognition | `ocr-v1` |
-| Language packs | `lang-v15` (Lithuanian, Latvian, Croatian), `lang-v14` (40 packs), `lang-v13` (English) |
+| Language packs | `lang-v16` (Lithuanian, Latvian, Croatian), `lang-v14` (40 packs), `lang-v13` (English) |
 
 <details>
 <summary>Earlier releases, kept for older app builds</summary>
@@ -93,7 +93,7 @@ Release tags the current app downloads:
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`, `my-voice-v1`
 - Translation: `ru-en-translate-v1`, `kbd-translate-v1`, `translate-madlad-v1`
 - Dialogue: `qa-v1`
-- Language packs replaced by a later tag: `lang-v1`, `lang-v2`, `lang-v3`, `lang-v4`, `lang-v5`, `lang-v6`, `lang-v7`, `lang-v8`, `lang-v9`, `lang-v10`, `lang-v11`
+- Language packs replaced by a later tag: `lang-v1`, `lang-v2`, `lang-v3`, `lang-v4`, `lang-v5`, `lang-v6`, `lang-v7`, `lang-v8`, `lang-v9`, `lang-v10`, `lang-v11`, `lang-v15`
 
 Each release keeps the licence and attribution it was published with.
 
