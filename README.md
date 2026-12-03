@@ -50,7 +50,7 @@ This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under C
 | Model | What it does | Our work | Licence |
 |---|---|---|---|
 | [ModernBookNLP](https://huggingface.co/gasmichel/ModernBookNLP) — G. Michel, H. Attali, E. V. Epure, built on [ModernBERT-large](https://huggingface.co/answerdotai/ModernBERT-large) (Answer.AI) | who speaks each line of dialogue | rebuilt for iOS (Neural Engine) | MIT; ModernBERT Apache-2.0 |
-| Language packs, 44 languages | word forms, names, glosses, mood of words | built from open dictionaries; `lang-v14` extended by checking against print dictionaries and cross-checking with machine translation | open sources keep their licence, the v14 extension is proprietary — see [ATTRIBUTION.md](ATTRIBUTION.md) |
+| Language packs, 44 languages | word forms, names, glosses, mood of words | built from open dictionaries; `lang-v14` extended by checking against print dictionaries and cross-checking with machine translation; `lang-v15` analyses Lithuanian and Latvian word forms by Hunspell rules | open sources keep their licence, the v14 extension is proprietary — see [ATTRIBUTION.md](ATTRIBUTION.md) |
 
 ## Text recognition from images
 
@@ -82,7 +82,7 @@ Release tags the current app downloads:
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
 | Speaker attribution | `qa-v2` |
 | Text recognition | `ocr-v1` |
-| Language packs | `lang-v14` (43 packs), `lang-v13` (English) |
+| Language packs | `lang-v15` (Lithuanian, Latvian), `lang-v14` (41 packs), `lang-v13` (English) |
 
 <details>
 <summary>Earlier releases, kept for older app builds</summary>
