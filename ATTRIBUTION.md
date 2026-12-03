@@ -1,8 +1,7 @@
 # Language pack attribution
 
-Releases `lang-v1` … `lang-v13`. The app downloads each pack from the tag of its latest version: `lang-v13` (en, de,
-es, fr, it, pt, ru, tr), `lang-v8` (sl), `lang-v7` (lt), `lang-v6` (be), `lang-v4` (et), `lang-v2` (27 packs) and
-`lang-v1` (kbd, kjh, sah, tg, udm). 44 packs in all.
+Releases `lang-v1` … `lang-v14`. The app downloads 43 packs from `lang-v14` and English from `lang-v13`.
+44 packs in all.
 
 Each `lang-<id>.zip` asset carries the analysis tables (morphology/lemma, proper-name
 gazetteer, gloss, sentiment valence) SayFable downloads on demand for one language.
@@ -20,10 +19,22 @@ that contributed to that pack.
 | [GrammarDB](https://github.com/Belarus/GrammarDB) (bnkorpus.info) | CC BY-SA 4.0 | be morphology (forms/paradigms) |
 | [Sloleks 3.0](http://hdl.handle.net/11356/1745) (CLARIN.SI) | CC BY-SA 4.0 | sl morphology (365k entries, full paradigms) |
 | [sloWNet 3.1](http://hdl.handle.net/11356/1026) (CLARIN.SI) | CC BY-SA 4.0 | sl glosses through Princeton WordNet synsets (`lang-v8`) |
+| [GiellaLT `dict-mdf-rus`](https://github.com/giellalt/dict-mdf-rus) | CC BY 4.0 | mdf Russian glosses (`lang-v14`) |
+| [Apertium](https://github.com/apertium) (`apertium-kaz-rus`, `apertium-kaz-kir`, `apertium-tat-bak`, `apertium-tur-uzb` dictionaries) | **GPL-3.0** | kk Russian glosses; ky, ba, uz bridges (`lang-v14`) |
 | «Хакасско-русский словарь» / под ред. О. В. Субраковой. — Новосибирск, 2006 | book edition (2006) | kjh morph/gloss |
 | «Русско-кабардинский словарь» / издание Управления Кавказского учебного округа; сост. Л. Лопатинский. — Тифлис, 1890 | book edition (1890, public domain); machine-readable text layer and inversion created by the SayFable project from the printed edition | kbd lemma/gloss/sentiment |
 | «Русско-удмуртский словарь» / Удмуртский НИИ истории, языка, литературы и фольклора; под ред. А. С. Бутолина. — Ижевск: Удгиз, 1942 | book edition (1942); machine-readable text layer and ru→udm inversion created by the SayFable project from the printed edition | udm gloss/sentiment enrichment |
 | Warriner, A.B., Kuperman, V. & Brysbaert, M. (2013) affective norms | research norms (free for research use) | valence scoring behind every `*-sent.txt` |
+| [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (H. Dave; OpenSubtitles 2018, Russian top 50 000) | CC BY-SA 4.0 | `ru-rank.txt`: how common each Russian dictionary word is (`lang-v14`) |
+
+## Version 14
+
+`lang-v14` extends the gloss tables by checking entries against print dictionaries and by cross-checking with
+machine translation. The Russian pack keeps Wiktionary's register marks (vulgar, colloquial, archaic…) and adds
+word frequencies, so that a Russian translation is a neutral, common word. The open-source material above keeps
+its licence; the v14 extension (the
+dictionary-checked entries and their translations) is SayFable's own work, released under a proprietary
+licence like the project's models.
 
 ## Notes
 
@@ -31,7 +42,8 @@ that contributed to that pack.
   They are distributed as separate downloadable data files (not linked code); the LGPL source
   lexicons are available from the GiellaLT repositories above.
 - Packs containing Apertium (GPL-3.0) material: `lang-sah.zip`, `lang-chv.zip`, and the
-  enrichment portions of `lang-tt.zip` / `lang-tg.zip`, and the glosses of `lang-be.zip`. Same distribution model: standalone
+  enrichment portions of `lang-tt.zip` / `lang-tg.zip` / `lang-kk.zip` / `lang-ky.zip` / `lang-ba.zip` /
+  `lang-uz.zip`, and the glosses of `lang-be.zip`. Same distribution model: standalone
   data assets, source lexicons available upstream.
 - All CC BY-SA derived tables inherit CC BY-SA for the data files themselves.
 - Book-edition sources are cited by their printed editions: the machine-readable text layers
