@@ -50,7 +50,7 @@ This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under C
 | Model | What it does | Our work | Licence |
 |---|---|---|---|
 | [ModernBookNLP](https://huggingface.co/gasmichel/ModernBookNLP) — G. Michel, H. Attali, E. V. Epure, built on [ModernBERT-large](https://huggingface.co/answerdotai/ModernBERT-large) (Answer.AI) | who speaks each line of dialogue | rebuilt for iOS (Neural Engine) | MIT; ModernBERT Apache-2.0 |
-| Language packs, 44 languages | word forms, names, glosses, mood of words | built from open dictionaries; `lang-v14` extended by checking against print dictionaries and cross-checking with machine translation; `lang-v15` analyses Lithuanian and Latvian word forms by Hunspell rules; `lang-v17` extends Yakut, Moksha, Udmurt, Erzya and Chuvash glosses the same way and releases all packs under one tag | open sources keep their licence, the v14 extension is proprietary — see [ATTRIBUTION.md](ATTRIBUTION.md) |
+| Language packs, 44 languages | word forms, names, glosses, mood of words | built from open dictionaries; `lang-v14` extended by checking against print dictionaries and cross-checking with machine translation; `lang-v15` analyses Lithuanian and Latvian word forms by Hunspell rules; `lang-v17` extends Yakut, Moksha, Udmurt, Erzya and Chuvash glosses the same way and releases all packs under one tag; `lang-v18` settles homographs by how often each reading occurs in the [Universal Dependencies](https://universaldependencies.org) treebanks and puts the word's own meaning first in Udmurt and Erzya glosses | open sources keep their licence, the v14 extension is proprietary — see [ATTRIBUTION.md](ATTRIBUTION.md) |
 
 ## Text recognition from images
 
@@ -82,7 +82,7 @@ Release tags the current app downloads:
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
 | Speaker attribution | `qa-v2` |
 | Text recognition | `ocr-v1` |
-| Language packs | `lang-v17` (all 44 packs) |
+| Language packs | `lang-v18` (all 44 packs) |
 
 <details>
 <summary>Earlier releases, kept for older app builds</summary>
@@ -93,7 +93,7 @@ Release tags the current app downloads:
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`, `my-voice-v1`
 - Translation: `ru-en-translate-v1`, `kbd-translate-v1`, `translate-madlad-v1`
 - Dialogue: `qa-v1`
-- Language packs replaced by a later tag: `lang-v1`, `lang-v2`, `lang-v3`, `lang-v4`, `lang-v5`, `lang-v6`, `lang-v7`, `lang-v8`, `lang-v9`, `lang-v10`, `lang-v11`, `lang-v13`, `lang-v14`, `lang-v15`, `lang-v16`
+- Language packs replaced by a later tag: `lang-v1`, `lang-v2`, `lang-v3`, `lang-v4`, `lang-v5`, `lang-v6`, `lang-v7`, `lang-v8`, `lang-v9`, `lang-v10`, `lang-v11`, `lang-v12`, `lang-v13`, `lang-v14`, `lang-v15`, `lang-v16`, `lang-v17`
 
 Each release keeps the licence and attribution it was published with.
 

@@ -1,7 +1,7 @@
 # Language pack attribution
 
-Releases `lang-v1` … `lang-v17`. Since `lang-v17` all 44 packs share one version and are released together:
-the app downloads every pack from `lang-v17`.
+Releases `lang-v1` … `lang-v18`. Since `lang-v17` all 44 packs share one version and are released together:
+the app downloads every pack from `lang-v18`.
 
 Each `lang-<id>.zip` asset carries the analysis tables (morphology/lemma, proper-name
 gazetteer, gloss, sentiment valence) SayFable downloads on demand for one language.
@@ -28,6 +28,7 @@ that contributed to that pack.
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (H. Dave; OpenSubtitles 2018, Russian top 50 000) | CC BY-SA 4.0 | `ru-rank.txt`: how common each Russian dictionary word is (`lang-v14`) |
 | [ispell-lt](https://github.com/ispell-lt/ispell-lt) Hunspell dictionary `lt_LT` (Albertas Agejevas and contributors), via LibreOffice dictionaries | BSD-3-Clause | `lt-affix.txt`, `lt-stems.txt`: read-time analysis of Lithuanian word forms (`lang-v15`) |
 | Latvian Hunspell dictionary `lv_LV` (Jānis Eisaks, dict.dv.lv), via LibreOffice dictionaries | **LGPL-2.1** | `lv-affix.txt`, `lv-stems.txt`: read-time analysis of Latvian word forms (`lang-v15`) |
+| [Universal Dependencies](https://universaldependencies.org) treebanks, release branch (only treebanks without NC/ND terms): be HSE; ca AnCora; cs CAC, CLTT, PUD; da DDT; de GSD, PUD; el GUD; en EWT, PUD; es AnCora, GSD, PUD; fi FTB, OOD, PUD, TDT; fr GSD, PUD, Sequoia; hr SET; hy ArmTDP, BSUT; it PUD; ka GEOWIKI, GLC, GNC; ky KTMU, TueCL; lt ALKSNIS, HSE; lv LVTB; mdf JR; myv JR; nl Alpino, LassySmall; no Bokmaal; pl LFG, PUD; pt Bosque, GSD, PetroGold, Porttinari, PUD; ro RRT, SiMoNERo; ru GSD, PUD, Taiga; sk SNK; sl SSJ; sv PUD, Talbanken; tr BOUN, Kenet, Penn, PUD; uk ParlaMint | CC BY-SA 3.0/4.0, CC BY 4.0; pl LFG **GPL-3.0**; fr Sequoia **LGPL-LR** | which lemma a form shared by two words takes in the form tables (`<lang>-morph.txt`): the reading the annotated text gives it most often (`lang-v18`) |
 
 ## Version 14
 
@@ -60,6 +61,16 @@ Moksha, Udmurt, Erzya and Chuvash gloss tables are extended by checking against 
 same tables as before (Lithuanian, Latvian and Croatian as in `lang-v16`, English as in `lang-v13`, the rest as in
 `lang-v14`). No new open source is added.
 
+## Version 18
+
+`lang-v18` settles homographs of the form tables by frequency: a word form that belongs to two words (Lithuanian
+«gali» — «can» or a form of «gallium»; English «are» — the verb or the unit of area) takes the lemma it carries most
+often in the Universal Dependencies treebanks of its language, where every word of real text is annotated with its
+lemma. Only the lemma and part of speech of such rows change (11,647 rows in 30 packs); rows are neither added nor
+removed, and forms the treebanks do not contain stay as they were. The Udmurt and Erzya gloss rows whose senses came
+in alphabetical order (a dictionary read backwards) now start with the meaning of the word's own dictionary article
+(Udmurt 909 rows, Erzya 116); the earlier senses follow. The other packs carry the same tables as in `lang-v17`.
+
 ## Notes
 
 - Packs containing GiellaLT (LGPL-3.0) material: `lang-myv.zip`, `lang-mdf.zip`, `lang-udm.zip`.
@@ -72,6 +83,9 @@ same tables as before (Lithuanian, Latvian and Croatian as in `lang-v16`, Englis
 - `lang-lv.zip` contains Hunspell `lv_LV` (LGPL-2.1) material: `lv-affix.txt`, `lv-stems.txt`. Same
   distribution model: standalone data assets; the source dictionary is available from LibreOffice dictionaries
   and dict.dv.lv.
+- `lang-pl.zip` contains material derived from UD Polish-LFG (GPL-3.0) and `lang-fr.zip` from UD French-Sequoia
+  (LGPL-LR): the lemma choice of some form-table rows. Same distribution model: standalone data assets; the
+  treebanks are available from the Universal Dependencies repositories.
 - All CC BY-SA derived tables inherit CC BY-SA for the data files themselves.
 - Book-edition sources are cited by their printed editions: the machine-readable text layers
   were created by the SayFable project directly from those editions (OCR + structural
