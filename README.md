@@ -58,6 +58,7 @@ This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under C
 |---|---|---|---|
 | [PP-OCRv6 medium](https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_onnx) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads Latin-script lines Apple Vision cannot | trimmed to Latin characters | Apache-2.0 |
 | [PP-OCRv5 Cyrillic](https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads Cyrillic lines Apple Vision cannot | used as published | Apache-2.0 |
+| [PP-OCRv5 Greek](https://huggingface.co/PaddlePaddle/el_PP-OCRv5_mobile_rec_onnx) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads modern Greek lines, which Apple Vision cannot | used as published | Apache-2.0 |
 
 ## Voices and the data behind them
 
@@ -81,7 +82,7 @@ Release tags the current app downloads:
 | Recognition | `parakeet-v1`, `te-v3` |
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
 | Speaker attribution | `qa-v2` |
-| Text recognition | `ocr-v1` |
+| Text recognition | `ocr-v2` (Latin, Cyrillic, Greek) |
 | Language packs | `lang-v18` (all 44 packs) |
 
 <details>
@@ -93,6 +94,7 @@ Release tags the current app downloads:
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`, `my-voice-v1`
 - Translation: `ru-en-translate-v1`, `kbd-translate-v1`, `translate-madlad-v1`
 - Dialogue: `qa-v1`
+- Text recognition: `ocr-v1` (Latin and Cyrillic; the same archives are in `ocr-v2`)
 - Language packs replaced by a later tag: `lang-v1`, `lang-v2`, `lang-v3`, `lang-v4`, `lang-v5`, `lang-v6`, `lang-v7`, `lang-v8`, `lang-v9`, `lang-v10`, `lang-v11`, `lang-v12`, `lang-v13`, `lang-v14`, `lang-v15`, `lang-v16`, `lang-v17`
 
 Each release keeps the licence and attribution it was published with.
