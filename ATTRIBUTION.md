@@ -94,3 +94,16 @@ in alphabetical order (a dictionary read backwards) now start with the meaning o
 - The build pipeline (extraction and packing scripts) lives in the SayFableUltra repository
   (`scripts/`), including `build_language_packs.py`, which produced these assets and their
   SHA-256 catalog.
+
+## Text recognition models (`ocr-v*`)
+
+Each OCR archive carries its own `ATTRIBUTION.md` (origin, training data, checksums) and `LICENSE` (Apache-2.0). The
+Georgian and Armenian models are fine-tuned by SayFable from PP-OCRv6 small (PaddleOCR, Apache-2.0). Training data,
+none of it distributed:
+
+| Source | License | Used for |
+|---|---|---|
+| [Mozilla Common Voice](https://commonvoice.mozilla.org) sentence collections | CC0 1.0 | text of the synthetic training lines (ka, hy) |
+| Public-domain works on [Georgian](https://ka.wikisource.org) and [Armenian Wikisource](https://hy.wikisource.org) (authors who died before 1956) | public domain; Wikisource transcriptions CC BY-SA 4.0 | text of the synthetic training lines (ka, hy) |
+| Page scans of Soviet-era collected works on [Armenian Wikisource](https://hy.wikisource.org) (Wikimedia Commons) with their proofread text — Hovhannes Tumanyan, Nar-Dos, Aksel Bakunts, Raffi, Ghazaros Aghayan, Shirvanzade | public domain; proofread transcriptions by Wikisource contributors, CC BY-SA 4.0 | real text lines of the Armenian model, `ocr-v4` |
+| Fonts: Noto Serif/Sans Georgian and Armenian, Google Sans, FiraGO (SIL OFL 1.1), DejaVu Sans (Bitstream Vera), BPG Georgian faces (GPL-2), Arian AMU Grqi (free licence of the Arian AMU fonts) | as listed | drawing the synthetic lines only — no font is distributed |
