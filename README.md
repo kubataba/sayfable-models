@@ -50,7 +50,7 @@ This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under C
 | Model | What it does | Our work | Licence |
 |---|---|---|---|
 | [ModernBookNLP](https://huggingface.co/gasmichel/ModernBookNLP) — G. Michel, H. Attali, E. V. Epure, built on [ModernBERT-large](https://huggingface.co/answerdotai/ModernBERT-large) (Answer.AI) | who speaks each line of dialogue | rebuilt for iOS (Neural Engine) | MIT; ModernBERT Apache-2.0 |
-| Language packs, 44 languages | word forms, names, glosses, mood of words | built from open dictionaries; `lang-v14` extended by checking against print dictionaries and cross-checking with machine translation; `lang-v15` analyses Lithuanian and Latvian word forms by Hunspell rules; `lang-v17` extends Yakut, Moksha, Udmurt, Erzya and Chuvash glosses the same way and releases all packs under one tag; `lang-v18` settles homographs by how often each reading occurs in the [Universal Dependencies](https://universaldependencies.org) treebanks and puts the word's own meaning first in Udmurt and Erzya glosses | open sources keep their licence, the v14 extension is proprietary — see [ATTRIBUTION.md](ATTRIBUTION.md) |
+| Language packs, 44 languages | word forms, names, glosses, mood of words | built from open dictionaries; `lang-v14` extended by checking against print dictionaries and cross-checking with machine translation; `lang-v15` analyses Lithuanian and Latvian word forms by Hunspell rules; `lang-v17` extends Yakut, Moksha, Udmurt, Erzya and Chuvash glosses the same way and releases all packs under one tag; `lang-v18` settles homographs by how often each reading occurs in the [Universal Dependencies](https://universaldependencies.org) treebanks and puts the word's own meaning first in Udmurt and Erzya glosses; `lang-v19` adds a list of Kabardian word forms | open sources keep their licence, the v14 extension is proprietary — see [ATTRIBUTION.md](ATTRIBUTION.md) |
 
 ## Text recognition from images
 
@@ -61,6 +61,7 @@ This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under C
 | [PP-OCRv5 Greek](https://huggingface.co/PaddlePaddle/el_PP-OCRv5_mobile_rec_onnx) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads modern Greek lines, which Apple Vision cannot | used as published | Apache-2.0 |
 | SayFable Georgian, from [PP-OCRv6 small](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads Georgian lines (Mkhedruli and Mtavruli), which Apple Vision cannot | fine-tuned on synthetic lines from CC0 and public-domain text, a Georgian dictionary of 165 characters | Apache-2.0 |
 | SayFable Armenian, from [PP-OCRv6 small](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads Armenian lines in the reformed and the classical spelling, which Apple Vision cannot | fine-tuned the same way, an Armenian dictionary of 179 characters; `ocr-v4` adds a second round on real lines from scans of Soviet-era public-domain editions on [Armenian Wikisource](https://hy.wikisource.org), labelled with their proofread text — see [ATTRIBUTION.md](ATTRIBUTION.md) | Apache-2.0 |
+| SayFable Kabardian, from [PP-OCRv5 Cyrillic](https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx) — [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | reads Kabardian lines, which Apple Vision cannot | fine-tuned on lines of printed Kabardian books and on synthetic Kabardian and Russian lines, with the same 850 characters (`ocr-v5`); the books themselves are not distributed | Apache-2.0 |
 
 ## Voices and the data behind them
 
@@ -84,8 +85,8 @@ Release tags the current app downloads:
 | Recognition | `parakeet-v1`, `te-v3` |
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
 | Speaker attribution | `qa-v2` |
-| Text recognition | `ocr-v4` (Latin, Cyrillic, Greek, Georgian, Armenian) |
-| Language packs | `lang-v18` (all 44 packs) |
+| Text recognition | `ocr-v5` (Latin, Cyrillic, Kabardian, Greek, Georgian, Armenian) |
+| Language packs | `lang-v19` (all 44 packs) |
 
 <details>
 <summary>Earlier releases, kept for older app builds</summary>
@@ -96,8 +97,8 @@ Release tags the current app downloads:
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`, `my-voice-v1`
 - Translation: `ru-en-translate-v1`, `kbd-translate-v1`, `translate-madlad-v1`
 - Dialogue: `qa-v1`
-- Text recognition: `ocr-v1` (Latin and Cyrillic), `ocr-v2` (Latin, Cyrillic, Greek), `ocr-v3` (the first Armenian model) — the other archives are the same in `ocr-v4`
-- Language packs replaced by a later tag: `lang-v1`, `lang-v2`, `lang-v3`, `lang-v4`, `lang-v5`, `lang-v6`, `lang-v7`, `lang-v8`, `lang-v9`, `lang-v10`, `lang-v11`, `lang-v12`, `lang-v13`, `lang-v14`, `lang-v15`, `lang-v16`, `lang-v17`
+- Text recognition: `ocr-v1` (Latin and Cyrillic), `ocr-v2` (Latin, Cyrillic, Greek), `ocr-v3` (the first Armenian model), `ocr-v4` (without Kabardian) — the other archives are the same in `ocr-v5`
+- Language packs replaced by a later tag: `lang-v1`, `lang-v2`, `lang-v3`, `lang-v4`, `lang-v5`, `lang-v6`, `lang-v7`, `lang-v8`, `lang-v9`, `lang-v10`, `lang-v11`, `lang-v12`, `lang-v13`, `lang-v14`, `lang-v15`, `lang-v16`, `lang-v17`, `lang-v18`
 
 Each release keeps the licence and attribution it was published with.
 
