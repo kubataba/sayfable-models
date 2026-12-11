@@ -33,7 +33,6 @@ The models and dictionaries the **SayFable** app downloads when a feature first 
 | Model | What it does | Our work | Licence |
 |---|---|---|---|
 | [Parakeet TDT 0.6b v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) — NVIDIA | speech recognition, 25 languages | used as published | CC BY 4.0 |
-| [Silero TE v2](https://github.com/snakers4/silero-models) — Silero Team | punctuation for Apple's dictation | converted to ONNX | MIT |
 
 This product includes the model Parakeet TDT 0.6b v3 by NVIDIA, licensed under CC BY 4.0, in the [Core ML conversion by FluidInference](https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml) (Apache-2.0).
 
@@ -82,7 +81,7 @@ Release tags the current app downloads:
 | Kokoro | `kokoro-model-v3`, `kokoro-family-baltic-v1`, `kokoro-voices-v6`, `kokoro-lang-en-v2`, `kokoro-lang-baltic-v1` |
 | My Voice | `my-voice-v2` |
 | Silero | `v5.4`, `v5.5`, `v5.3` |
-| Recognition | `parakeet-v1`, `te-v3` |
+| Recognition | `parakeet-v1` |
 | Translation | `ru-en-translate-v2`, `kbd-translate-v2`, `translate-v1` |
 | Speaker attribution | `qa-v2` |
 | Text recognition | `ocr-v5` (Latin, Cyrillic, Kabardian, Greek, Georgian, Armenian) |
@@ -92,7 +91,7 @@ Release tags the current app downloads:
 <summary>Earlier releases, kept for older app builds</summary>
 
 - Kokoro: `kokoro-model-v1`, `kokoro-model-v2`, `kokoro-family-slavic-v1`, `kokoro-voices-en-v1`, `kokoro-voices-en-v2`, `kokoro-voices-v3`, `kokoro-voices-v4`, `kokoro-voices-v5`, `kokoro-lang-en-v1`
-- Silero: `v1.1`, `v2.0`, `v2.1`, `v5.0`, `v5.1`, `v5.2`
+- Silero: `v1.1`, `v2.1`, `v5.0`, `v5.1`, `v5.2`
 - Piper and Piper-based voices: `v3.0`, `v4.0`, `piper-en-v1`, `piper-et-v1`, `piper-lt-v1`, `sayfable-tts-v1`, `sayfable-tts-v2`, `sayfable-tts-v3`, `baltic-sayfable-v1`, `voice-bank-v5`
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`, `my-voice-v1`
 - Translation: `ru-en-translate-v1`, `kbd-translate-v1`, `translate-madlad-v1`
