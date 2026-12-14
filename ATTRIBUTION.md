@@ -2,8 +2,8 @@
 
 ## Language packs (`lang-v*`)
 
-Releases `lang-v1` … `lang-v19`. Since `lang-v17` all 44 packs share one version and are released together:
-the app downloads every pack from `lang-v19`.
+Releases `lang-v1` … `lang-v20`. Since `lang-v17` all 44 packs share one version and are released together:
+the app downloads every pack from `lang-v20`.
 
 Each `lang-<id>.zip` asset carries the analysis tables (morphology/lemma, proper-name
 gazetteer, gloss, sentiment valence) SayFable downloads on demand for one language.
