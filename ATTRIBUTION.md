@@ -121,7 +121,7 @@ none of it distributed:
 | Lines of printed Kabardian books — Alim Keshokov, collected works in 6 volumes («Эльбрус», Nalchik, 2006), labelled with the books' own text layers — and synthetic Kabardian and Russian lines | the books are not distributed; their line images are used for training only | real text lines of the Kabardian model, `ocr-v5` (sealed in `ocr-v6`) |
 | Fonts: Noto Serif/Sans Georgian and Armenian, Google Sans, FiraGO (SIL OFL 1.1), DejaVu Sans (Bitstream Vera), BPG Georgian faces (GPL-2), Arian AMU Grqi (free licence of the Arian AMU fonts) | as listed | drawing the synthetic lines only — no font is distributed |
 
-## Voices (`silero-cis-base-v1`, `sayfable-voices-v*`, `my-voice-*`, `kokoro-*`)
+## Voices (`silero-cis-base-v1`, `sayfable-voices-v*`, `my-voice-*`, `kokoro-*`, `supertonic-*`)
 
 Each voice release carries its own `ATTRIBUTION.md` — for SayFable Voices voice by voice, with every recording source — and the licence
 texts. In short:
@@ -134,6 +134,7 @@ texts. In short:
 | `my-voice-v3` | the step of learning a person's own voice on SayFable Voices, the aligners, the print model, the phrases | SayFable Voices; the tone colour extractor of [OpenVoice V2](https://github.com/myshell-ai/OpenVoice) (MIT); Harvard sentences (public domain), Common Voice sentences (CC0 1.0) | proprietary; OpenRAIL-M restrictions as SayFable Voices |
 | `my-voice-cis-v1` | the step of learning a person's own voice on Silero V5 CIS Base, for 19 CIS languages; prints of the base's Russian voices | Silero V5 CIS Base (MIT); OpenVoice V2 (MIT) | proprietary |
 | `kokoro-*` | Kokoro-82M in Core ML, our English voices, the Kokoro Baltic family | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0); LibriTTS-R and Hi-Fi TTS (CC BY 4.0); Baltic and Finnish speech as for SayFable Voices | Apache-2.0; our voices and the Baltic family proprietary |
+| `supertonic-*` | Supertonic 3 (v1.7.3) in Core ML for the Neural Engine: 10 voices; `supertonic-v2` — text encoder, duration predictor and vector estimator converted by SayFable from the authors' ONNX with a 256-character window (vector estimator int8), FluidInference's vocoder; `supertonic-v1` — FluidInference's conversion | [Supertone/supertonic-3](https://huggingface.co/Supertone/supertonic-3), Supertone Inc.; conversion recipe and vocoder — [FluidInference](https://huggingface.co/FluidInference/supertonic-3-coreml) | BigScience OpenRAIL-M: the use-based restrictions (paragraph 5 and Attachment A) apply to everyone who uses these voices; the release's `ATTRIBUTION.md` lists our changes |
 
 No recording is distributed. A voice made with My Voice is built only from the person's own live recording. All voices are
 machine-generated speech. The licensors do not endorse these models.

@@ -17,6 +17,7 @@ The models and dictionaries the **SayFable** app downloads when a feature first 
 | **My Voice** — ours | your own voice, learned on the phone from under a minute of your live recording; from a Russian recording it reads 25 languages | the step of learning on SayFable Voices and on Silero V5 CIS Base | proprietary |
 | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) — hexgrad | English: 81 voices — 28 of the authors and 53 of ours | rebuilt for iOS; own English voices | Apache-2.0 |
 | Kokoro Baltic family — ours | 24 voices of Latvian, Lithuanian, Estonian and Finnish readers, six a language, in their own language and in English; 13 Russian, Ukrainian and Belarusian readers who read English — 118 Kokoro voices in all | fine-tuned from Kokoro-82M on Baltic, Finnish and English speech | proprietary |
+| [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) — Supertone Inc. | 10 voices, each reading all 25 languages the app has language packs for; the default voice where iOS alone had one | converted to Core ML for the Neural Engine with a 256-character text window (recipe and vocoder by [FluidInference](https://huggingface.co/FluidInference/supertonic-3-coreml)) | BigScience OpenRAIL-M (use restrictions apply) |
 
 **SayFable Voices.** One model for six languages, built on Silero V5 CIS Base. Its 86 voices: the 29 Russian voices of Silero (unchanged), three Russian readers of LibriVox, English readers of LibriTTS-R, Hi-Fi TTS and LJ Speech, 24 Latvian, Lithuanian, Estonian and Finnish readers, nine English voices of Kokoro and ten synthetic voices of Supertonic 3 that read all six languages. Every voice reads every language: the Supertonic voices, which speak all six, teach the shift from one language to another. In Latvian, Lithuanian and Estonian a voice that is not the language's own takes the rhythm of its live readers. Tempo is set by the readers' real recordings; voice by voice, sources and licences are in the release's `ATTRIBUTION.md`.
 
@@ -86,6 +87,7 @@ Release tags the current app downloads:
 | SayFable Voices and Silero | `silero-cis-base-v1`, `sayfable-voices-v3`, `pronunciation-v1`, `v5.3` (Russian stress) |
 | My Voice | `my-voice-v3`; `my-voice-cis-v1` (the CIS languages, only when turned on) |
 | Kokoro | `kokoro-model-v3`, `kokoro-family-baltic-v1`, `kokoro-voices-v6`, `kokoro-lang-en-v2`, `kokoro-lang-baltic-v1` |
+| Supertonic 3 | `supertonic-v2` |
 | Recognition | `parakeet-v1` |
 | Translation | `ru-en-translate-v3`, `kbd-translate-v2`, `translate-v1` |
 | Speaker attribution | `qa-v2` |
@@ -102,6 +104,7 @@ Release tags the current app downloads:
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`
 - Translation: `ru-en-translate-v1`, `ru-en-translate-v2` (the same models as `ru-en-translate-v3`, not sealed), `kbd-translate-v1`, `translate-madlad-v1`
 - Dialogue: `qa-v1`
+- Supertonic 3: `supertonic-v1` (FluidInference's conversion, 128-character text window)
 - Text recognition: `ocr-v1` (Latin and Cyrillic), `ocr-v2` (Latin, Cyrillic, Greek), `ocr-v3` (the first Armenian model), `ocr-v4` (without Kabardian), `ocr-v5` (the same models as `ocr-v6`, not sealed)
 - Language packs replaced by a later tag: `lang-v1` … `lang-v19`
 
