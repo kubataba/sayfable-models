@@ -82,7 +82,7 @@ Release tags the current app downloads:
 |---|---|
 | Silero | `silero-cis-base-v1`, `v5.3` (Russian stress) |
 | My Voice | `my-voice-v3`, `my-voice-cis-v1`, `my-voice-supertonic-v1` |
-| Kokoro | `kokoro-model-v3`, `kokoro-lang-en-v2`, `kokoro-voices-v8` |
+| Kokoro | `kokoro-model-v3`, `kokoro-lang-en-v2`, `kokoro-voices-v9` (sealed) |
 | Supertonic 3 | `supertonic-v4` (sealed) |
 | Recognition | `parakeet-v1` |
 | Translation | `ru-en-translate-v3`, `kbd-translate-v2`, `translate-v1` |
@@ -94,7 +94,7 @@ Release tags the current app downloads:
 <summary>Earlier releases, kept for older app builds</summary>
 
 - Silero: `v1.1`, `v2.1`, `v5.0`, `v5.1`, `v5.2`, `v5.4`, `v5.5` (the same voices as `silero-cis-base-v1`; the app adopts them when they are on the device), `sayfable-voices-v1`, `sayfable-voices-v2`, `sayfable-voices-v3` (our fine-tuning of Silero for six languages, 86 voices; Supertonic reads those languages now) with `pronunciation-v1`
-- Kokoro: `kokoro-model-v1`, `kokoro-model-v2`, `kokoro-voices-v6`, `kokoro-lang-en-v1`, `kokoro-family-baltic-v1`, `kokoro-lang-baltic-v1`
+- Kokoro: `kokoro-model-v1`, `kokoro-voices-v6`, `kokoro-lang-en-v1`, `kokoro-family-baltic-v1`, `kokoro-lang-baltic-v1`
 - Piper and Piper-based voices: `v3.0`, `v4.0`, `piper-en-v1`, `piper-et-v1`, `piper-lt-v1`
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`
 - Translation: `kbd-translate-v1`, `translate-madlad-v1`
