@@ -86,7 +86,7 @@ Release tags the current app downloads:
 | Supertonic 3 | `supertonic-v4` (sealed) |
 | Recognition | `parakeet-v1` |
 | Translation | `ru-en-translate-v3`, `kbd-translate-v2`, `translate-v1` |
-| Speaker attribution | `qa-v2`, `qa-cast-v1` |
+| Speaker attribution | `qa-v3` (sealed) |
 | Text recognition | `ocr-v6` (Latin, Cyrillic, Greek; Kabardian, Georgian, Armenian sealed) |
 | Language packs | `lang-v20` (all 44 packs) |
 
@@ -94,14 +94,13 @@ Release tags the current app downloads:
 <summary>Earlier releases, kept for older app builds</summary>
 
 - Silero: `v1.1`, `v2.1`, `v5.0`, `v5.1`, `v5.2`, `v5.4`, `v5.5` (the same voices as `silero-cis-base-v1`; the app adopts them when they are on the device), `sayfable-voices-v1`, `sayfable-voices-v2`, `sayfable-voices-v3` (our fine-tuning of Silero for six languages, 86 voices; Supertonic reads those languages now) with `pronunciation-v1`
-- My Voice: `my-voice-v1`, `my-voice-v2` (the earlier voice on Kokoro)
-- Kokoro: `kokoro-model-v1`, `kokoro-model-v2`, `kokoro-family-slavic-v1`, `kokoro-voices-en-v1`, `kokoro-voices-en-v2`, `kokoro-voices-v3`, `kokoro-voices-v4`, `kokoro-voices-v5`, `kokoro-voices-v6`, `kokoro-lang-en-v1`, `kokoro-family-baltic-v1`, `kokoro-lang-baltic-v1`
-- Piper and Piper-based voices: `v3.0`, `v4.0`, `piper-en-v1`, `piper-et-v1`, `piper-lt-v1`, `sayfable-tts-v1`, `sayfable-tts-v2`, `sayfable-tts-v3`, `baltic-sayfable-v1`, `voice-bank-v5`
+- Kokoro: `kokoro-model-v1`, `kokoro-model-v2`, `kokoro-voices-v6`, `kokoro-lang-en-v1`, `kokoro-family-baltic-v1`, `kokoro-lang-baltic-v1`
+- Piper and Piper-based voices: `v3.0`, `v4.0`, `piper-en-v1`, `piper-et-v1`, `piper-lt-v1`
 - Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`
-- Translation: `ru-en-translate-v1`, `ru-en-translate-v2` (the same models as `ru-en-translate-v3`, not sealed), `kbd-translate-v1`, `translate-madlad-v1`
-- Dialogue: `qa-v1`
-- Supertonic 3: `supertonic-v1` (FluidInference's conversion, 128-character text window), `supertonic-v3` (13 voices)
-- Text recognition: `ocr-v1` (Latin and Cyrillic), `ocr-v2` (Latin, Cyrillic, Greek), `ocr-v3` (the first Armenian model), `ocr-v4` (without Kabardian), `ocr-v5` (the same models as `ocr-v6`, not sealed)
+- Translation: `kbd-translate-v1`, `translate-madlad-v1`
+- Dialogue: `qa-v2`
+- Supertonic 3: `supertonic-v3` (13 voices)
+- Text recognition: `ocr-v1` (Latin and Cyrillic), `ocr-v2` (Latin, Cyrillic, Greek)
 - Language packs replaced by a later tag: `lang-v1` … `lang-v19`
 
 Each release keeps the licence and attribution it was published with.

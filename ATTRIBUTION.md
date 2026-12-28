@@ -140,9 +140,9 @@ texts. In short:
 No recording is distributed. A voice made with My Voice is built only from the person's own live recording. All voices are
 machine-generated speech. The licensors do not endorse these models.
 
-## Speaker attribution (`qa-v2`, `qa-cast-v1`)
+## Speaker attribution (`qa-v3`)
 
 | Release | What it is | Built from | Licence |
 |---|---|---|---|
-| `qa-v2` | who speaks each line of an English novel, in Core ML | ModernBERT-large quotation attribution of [ModernBookNLP](https://github.com/gasmichel/ModernBookNLP_QA): G. Michel, H. Attali, E. V. Epure, "Fast and Accurate Quotation Attribution in Literary Texts", 2026 | see the release |
-| `qa-cast-v1` | the people of an English novel, by name and by role: the small entity tagger in Core ML, its first layer only, 8 bits | [BookNLP](https://github.com/booknlp/booknlp), D. Bamman (MIT); trained on [LitBank](https://github.com/dbamman/litbank) (CC BY 4.0) and the authors' annotated books; vocabulary of Google BERT (Apache-2.0) | MIT |
+| `quote_attribution.sealed` | who speaks each line of an English novel, in Core ML | ModernBERT-large quotation attribution of [ModernBookNLP](https://github.com/gasmichel/ModernBookNLP_QA): G. Michel, H. Attali, E. V. Epure, "Fast and Accurate Quotation Attribution in Literary Texts", 2026 | see the release |
+| `quote_attribution_cast.sealed` | the people of an English novel, by name and by role: the small entity tagger in Core ML, its first layer only, 8 bits | [BookNLP](https://github.com/booknlp/booknlp), D. Bamman (MIT); trained on [LitBank](https://github.com/dbamman/litbank) (CC BY 4.0) and the authors' annotated books; vocabulary of Google BERT (Apache-2.0) | MIT |
