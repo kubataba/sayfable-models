@@ -81,12 +81,12 @@ Release tags the current app downloads:
 | Feature | Tags |
 |---|---|
 | Silero | `silero-cis-base-v1`, `v5.3` (Russian stress) |
-| My Voice | `my-voice-v3`, `my-voice-cis-v1` |
+| My Voice | `my-voice-v3`, `my-voice-cis-v1`, `my-voice-supertonic-v1` |
 | Kokoro | `kokoro-model-v3`, `kokoro-lang-en-v2`, `kokoro-voices-v8` |
 | Supertonic 3 | `supertonic-v4` (sealed) |
 | Recognition | `parakeet-v1` |
 | Translation | `ru-en-translate-v3`, `kbd-translate-v2`, `translate-v1` |
-| Speaker attribution | `qa-v2` |
+| Speaker attribution | `qa-v2`, `qa-cast-v1` |
 | Text recognition | `ocr-v6` (Latin, Cyrillic, Greek; Kabardian, Georgian, Armenian sealed) |
 | Language packs | `lang-v20` (all 44 packs) |
 
