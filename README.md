@@ -4,7 +4,7 @@ The models and dictionaries the **SayFable** app downloads when a feature first 
 
 - **Everything runs on your phone.** No text, audio or page photo is sent anywhere.
 - **Every download is checked** against a checksum built into the app before it is installed.
-- **Our own models are sealed.** Our builds of Silero V5 CIS Base and Supertonic 3, the My Voice kits, our own text recognition models and the English ↔ Russian translator are published as sealed files that only the SayFable app opens. Third-party models used as published, Kokoro, the Kabardian translator, the language packs and the pronunciation data are ordinary archives.
+- **Our own models are sealed.** Our builds of Silero V5 CIS Base and Supertonic 3, the My Voice kits, our own text recognition models and the English ↔ Russian translator are published as sealed files that only the SayFable app opens. Third-party models used as published, the Kokoro model and its English pronunciation data, the Kabardian translator and the language packs are ordinary archives.
 - **Apple's own engines stay available.** System voices, recognition and translation remain a fallback. They are part of iOS and are not distributed here.
 
 ## Reading aloud
@@ -25,7 +25,7 @@ The models and dictionaries the **SayFable** app downloads when a feature first 
 
 **Phonemization is our own.** The app contains no espeak. Text becomes sounds in our own Swift code: the misaki port with CMUdict and g2p_en for English, and our own text preparation (numbers, stress, ё) for Silero's languages.
 
-**The voices are machine-generated speech.** The use-based restrictions of the BigScience OpenRAIL-M licence (paragraph 5 and Attachment A) apply to the Supertonic voices, and to the earlier SayFable Voices, which learned in part from them, and bind everyone who uses them — among them, to say that published speech is machine-generated and not to impersonate anyone without their consent. The app's Voice Terms carry them.
+**The voices are machine-generated speech.** The use-based restrictions of the BigScience OpenRAIL-M licence (paragraph 5 and Attachment A) apply to the Supertonic voices, and to the SayFable Voices under My Voice, which learned in part from them, and bind everyone who uses them — among them, to say that published speech is machine-generated and not to impersonate anyone without their consent. The app's Voice Terms carry them.
 
 **Pronunciation data:** [misaki](https://github.com/hexgrad/misaki) lexicons (Apache-2.0), [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) (BSD-2-Clause), [g2p_en](https://github.com/Kyubyong/g2p) (Apache-2.0), LIEPA stress annotations and g2p-lt-lexicon (CC BY 4.0), OpenSubtitles frequencies and Wiktionary forms (CC BY-SA).
 
@@ -71,7 +71,7 @@ Our voices were trained on [LibriVox](https://librivox.org) (public domain), [LJ
 
 - **Third-party models** keep their original licence. Each download carries it and an `ATTRIBUTION.md` saying what was changed.
 - **Our own models** are © SIA Copper Line. Their terms are in `LICENCE.txt` and their data sources in `ATTRIBUTION.md` inside each download.
-- **The Supertonic voices**, the earlier SayFable Voices and every voice made from them carry the use-based restrictions of the BigScience OpenRAIL-M licence (Supertonic 3).
+- **The Supertonic voices**, the SayFable Voices under My Voice and every voice made from them carry the use-based restrictions of the BigScience OpenRAIL-M licence (Supertonic 3).
 - **Libraries in the app:** [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT), [FluidAudio](https://github.com/FluidInference/FluidAudio) (Apache-2.0), [SwiftSoup](https://github.com/scinfu/SwiftSoup) (MIT), [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) (MIT), [FeedKit](https://github.com/nmdias/FeedKit) (MIT).
 
 ## For developers
@@ -90,19 +90,18 @@ Release tags the current app downloads:
 | Text recognition | `ocr-v6` (Latin, Cyrillic, Greek; Kabardian, Georgian, Armenian sealed) |
 | Language packs | `lang-v20` (all 44 packs) |
 
-<details>
-<summary>Earlier releases, kept for older app builds</summary>
+### Kept for the desktop translator
 
-- Silero: `v1.1`, `v2.1`, `v5.0`, `v5.1`, `v5.2`, `v5.4`, `v5.5` (the same voices as `silero-cis-base-v1`; the app adopts them when they are on the device), `sayfable-voices-v1`, `sayfable-voices-v2`, `sayfable-voices-v3` (our fine-tuning of Silero for six languages, 86 voices; Supertonic reads those languages now) with `pronunciation-v1`
-- Kokoro: `kokoro-model-v1`, `kokoro-voices-v6`, `kokoro-lang-en-v1`, `kokoro-family-baltic-v1`, `kokoro-lang-baltic-v1`
-- Piper and Piper-based voices: `v3.0`, `v4.0`, `piper-en-v1`, `piper-et-v1`, `piper-lt-v1`
-- Voice conversion: `openvoice-v1`, `openvoice-v2`, `openvoice-v3`
-- Translation: `kbd-translate-v1`, `translate-madlad-v1`
-- Dialogue: `qa-v2`
-- Supertonic 3: `supertonic-v3` (13 voices)
-- Text recognition: `ocr-v1` (Latin and Cyrillic), `ocr-v2` (Latin, Cyrillic, Greek)
-- Language packs replaced by a later tag: `lang-v1` … `lang-v19`
+[kabardian-translator](https://pypi.org/project/kabardian-translator/), our Russian ↔ Kabardian translator for macOS, Windows and Linux, downloads its models from this repository. The app does not use these releases:
 
-Each release keeps the licence and attribution it was published with.
+| Release | What it is | Licence |
+|---|---|---|
+| `translate-madlad-v1` | [MADLAD-400 3B MT](https://huggingface.co/google/madlad400-3b-mt) for 36 languages, converted to Core ML | Apache-2.0 |
+| `baltic-sayfable-v1` | speech in Latvian, Lithuanian and Estonian: 18 voices, our own Piper (VITS) model | proprietary |
+| `v5.1` | the same 31 voices as `silero-cis-base-v1` with the Ukrainian and Belarusian stress models | MIT |
+| `lang-v2`, `lang-v4`, `lang-v7`, `lang-v13` | the Latvian, Estonian, Lithuanian and Russian packs in the versions it was built with | see [ATTRIBUTION.md](ATTRIBUTION.md) |
+| `kbd-translate-v1` | the first Russian ↔ Kabardian model, for versions 3.0.0–3.0.2 | proprietary |
 
-</details>
+It shares `kbd-translate-v2`, `translate-v1` and `v5.3` with the app.
+
+Releases that nothing downloads any more were withdrawn on 30 and 31 December 2026. Each release keeps the licence and attribution it was published with.
